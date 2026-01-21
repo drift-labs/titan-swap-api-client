@@ -1,4 +1,5 @@
-use solana_sdk::{instruction::Instruction, pubkey::Pubkey};
+use solana_instruction::Instruction;
+use solana_pubkey::Pubkey;
 
 #[derive(Debug, Clone)]
 pub struct SwapResponse {

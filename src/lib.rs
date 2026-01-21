@@ -1,6 +1,6 @@
 use crate::quote::{QuoteRequest, QuoteResponse, SwapMode, SwapQuotes};
 use reqwest::Response;
-use solana_sdk::pubkey::Pubkey;
+use solana_pubkey::Pubkey;
 use thiserror::Error;
 
 pub mod quote;
@@ -99,15 +99,15 @@ impl TitanClient {
             return Err(ClientError::NoRoutesAvailable);
         }
 
-        let solana_instructions: Vec<solana_sdk::instruction::Instruction> = route
+        let solana_instructions: Vec<solana_instruction::Instruction> = route
             .instructions
             .iter()
-            .map(|inst| solana_sdk::instruction::Instruction {
+            .map(|inst| solana_instruction::Instruction {
                 program_id: pubkey_from_bytes(&inst.p),
                 accounts: inst
                     .a
                     .iter()
-                    .map(|meta| solana_sdk::instruction::AccountMeta {
+                    .map(|meta| solana_instruction::AccountMeta {
                         pubkey: pubkey_from_bytes(&meta.p),
                         is_signer: meta.s,
                         is_writable: meta.w,

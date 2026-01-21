@@ -1,15 +1,14 @@
-use solana_client::nonblocking::rpc_client::RpcClient;
-use solana_sdk::{
-    address_lookup_table::state::AddressLookupTable,
-    instruction::Instruction,
-    message::{v0, AddressLookupTableAccount, VersionedMessage},
-    pubkey::Pubkey,
-    signature::{Keypair, Signer},
-    transaction::VersionedTransaction,
-};
+use solana_address_lookup_table_interface::state::AddressLookupTable;
+use solana_instruction::Instruction;
+use solana_keypair::Keypair;
+use solana_message::{v0, AddressLookupTableAccount, VersionedMessage};
+use solana_pubkey::Pubkey;
+use solana_rpc_client::nonblocking::rpc_client::RpcClient;
+use solana_signer::Signer;
+use solana_transaction::versioned::VersionedTransaction;
 use std::str::FromStr;
 use titan_swap_api_client::{
-    quote::{Provider, QuoteRequest, SwapMode},
+    quote::{QuoteRequest, SwapMode},
     TitanClient,
 };
 

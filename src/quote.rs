@@ -3,7 +3,7 @@ use std::str::FromStr;
 use crate::serde_helpers::field_as_string;
 use anyhow::{anyhow, Error};
 use serde::{Deserialize, Serialize};
-use solana_sdk::pubkey::Pubkey;
+use solana_pubkey::Pubkey;
 
 #[derive(Serialize, Deserialize, Default, PartialEq, Clone, Debug)]
 pub enum SwapMode {
